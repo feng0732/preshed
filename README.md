@@ -258,7 +258,13 @@ again.
 
 The fitted `GaleSmoother`, or `None` before `smooth()` is called. Calling it
 with a count `r` returns the smoothed count `r*`; its `total` attribute is the
-smoothed total that `prob()` divides by.
+smoothing normalizer (the original number of tokens, so `prob()` divides by
+it). For a count of 0 it returns the smoothed count of an unseen type. The
+total probability mass assigned to unseen events is exactly the singleton
+proportion `N_1 / N`; the observed-count estimates are the Simple Good-Turing
+Turing/Gale estimates, uniformly renormalized so that the observed and unseen
+mass sum to 1. Sparse frequency bins (missing counts) fall back to the fitted
+log-linear estimate, so every count gets a finite, non-negative probability.
 
 ## Cython API
 
